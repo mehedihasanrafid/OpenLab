@@ -1,30 +1,74 @@
 # OpenLab
 
-A frontend-only collection of interactive science, engineering, mathematics, and computing laboratories. OpenLab is a work in progress: several labs offer early interactive features, while others are still planned.
+**An interactive learning platform for exploring science, engineering, mathematics, and computing.**
 
-**Live preview:** [Open OpenLab](https://openlab.kmhrafid.workers.dev/)
+[View the live preview](https://openlab.kmhrafid.workers.dev/)
 
-For now, open labs from the homepage. Direct links to individual labs may not work until the hosting configuration is deployed.
+OpenLab brings small, interactive laboratories together in one browser-based application. It is designed for curious learners to explore ideas through visualizations, examples, and hands-on controls. The project is under active development; the available labs are early versions and several planned modules remain placeholders.
 
-## Run
+> **Preview note:** Open labs from the homepage. Opening or refreshing a lab URL directly can currently return an error; a Cloudflare routing fix is prepared but not yet deployed. Some homepage status labels are also being updated.
 
-```sh
+## Explore the labs
+
+| Laboratory | Current features |
+| --- | --- |
+| Periodic Table | Explore, search, compare, and view element information and trends. |
+| Universal Converter | Convert common measurements, temperatures, and digital storage units. |
+| Electronics Toolbox | Explore Ohm’s law, voltage dividers, and resistor networks. |
+| Solar System | Explore an illustrative orbit view and 2D map with selectable planet facts. |
+| Algorithm Studio | Explore interactive visualizations for sorting, searching, graphs, and other topics. |
+| Graph Theory | Build a small graph and step through breadth-first and depth-first search. |
+| Digital Logic | Toggle logic-gate inputs and explore truth tables. |
+| Number Systems | Convert integers between bases and see place values and conversion steps. |
+| AI Academy | Browse planned learning tracks and try an introductory vector lesson. |
+
+Physics, Mathematics, Molecular Explorer, PC Hardware, Networking, and Design Studio are planned. The Solar System visual is an illustrative SVG perspective; its sizes, distances, and timing are not a scale model.
+
+## Technology
+
+- React and TypeScript
+- Vite and React Router
+- Tailwind CSS, CSS Modules, and module-specific CSS
+- Lucide icons and lightweight SVG visualizations
+- Cloudflare Workers for the current static preview
+
+The application runs in the browser without a custom backend, user accounts, or a database. Theme preferences are stored locally where supported.
+
+## Getting started
+
+You need Node.js and npm. Vite 7 requires Node.js 20.19+ or 22.12+.
+
+```bash
+git clone https://github.com/mehedihasanrafid/OpenLab.git
+cd OpenLab
 npm install
 npm run dev
 ```
 
-Open the address shown by Vite. To check and build (run one after the other on an 8 GB machine):
+Open the local address shown in the terminal. To check and build the project:
 
-```sh
+```bash
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-## Developing a lab
+Module-specific checks are located alongside some modules; see their documentation for instructions. Run resource-intensive checks one at a time on lower-memory computers.
 
-Each `src/modules/<lab>/index.tsx` is an independent page. Replace that page with the lab implementation and retain a link to `/` so visitors can return to OpenLab. The explicit routes are in `src/App.tsx`; card information is in `src/labs.ts`. Use local styles for module-specific design. The shared placeholder is in `src/components/Placeholder.tsx`.
+## Project structure
 
-The `OpenLab-Complete-Vault` folder contains project notes and module specifications. OpenLab has no backend, accounts, or database. Theme preference is stored locally in the browser.
+```text
+src/
+├── components/       Shared components
+├── modules/          Independent laboratory pages
+├── pages/            OpenLab homepage
+├── App.tsx           Application routes
+└── labs.ts           Homepage catalog
+OpenLab-Complete-Vault/  Project notes and module specifications
+```
 
-For deployment under a subpath or on static hosting, configure Vite's `base` and server fallback to `index.html` as appropriate for React Router.
+Each lab can develop its own interface and domain logic while retaining a link back to OpenLab. The vault contains planning material and prior archives; its specifications are not a claim that all planned features are implemented.
+
+## Status and next steps
+
+The immediate priorities are to verify the existing labs, update their homepage status labels, fix direct-link routing in the live deployment, and expand the learning content. Scientific models and calculations should be checked against their sources before being relied on.
